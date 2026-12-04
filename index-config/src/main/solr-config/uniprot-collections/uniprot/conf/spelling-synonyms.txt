@@ -1,4 +1,5 @@
 # Single-token spelling variants only. Do not add numeric or semantic synonyms.
+# Keep in sync with uniprot-rest-api/common-rest/src/main/resources/spelling-synonyms.txt.
 adaptor,adapter
 analogue,analog
 anaemia,anemia
