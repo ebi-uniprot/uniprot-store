@@ -852,7 +852,7 @@
     "parentId": "proteomes",
     "childNumber": 0,
     "id": "proteomecomponent",
-    "label": "Proteome Component",
+    "label": "Proteome",
     "itemType": "SIBLING_GROUP"
   },
   {
@@ -874,7 +874,7 @@
     "childNumber": 1,
     "fieldType": "GENERAL",
     "itemType": "SINGLE",
-    "label": "Proteome Component",
+    "label": "Proteome Component (Optional)",
     "fieldName": "proteomecomponent",
     "id": "proteome_component",
     "dataType": "STRING",
