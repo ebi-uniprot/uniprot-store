@@ -52,7 +52,7 @@
   {
     "seqNumber": 3,
     "id": "proteomecomponent",
-    "label": "Proteome Component",
+    "label": "Proteome",
     "itemType": "SIBLING_GROUP"
   },
   {
@@ -79,7 +79,7 @@
     "fieldType": "GENERAL",
     "dataType": "STRING",
     "description": "Search by Proteome component",
-    "label": "Component Name",
+    "label": "Component Name (Optional)",
     "example": "chromosome"
   },
   {
