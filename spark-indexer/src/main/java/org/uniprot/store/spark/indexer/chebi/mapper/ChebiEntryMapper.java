@@ -49,7 +49,11 @@ public class ChebiEntryMapper implements PairFunction<Row, Long, ChebiEntry>, Se
                                                                 (scala.collection.Seq<String>)
                                                                         e.getValue())
                                                         .asJava()));
-        String id = row.getAs(SUBJECT).toString().split(OBO_CHEBI_PATH)[1];
+        String[] subjectParts = row.getAs(SUBJECT).toString().split(OBO_CHEBI_PATH);
+        if (subjectParts.length < 2) {
+            return null;
+        }
+        String id = subjectParts[1];
         chebiBuilder.id(id);
         chebiBuilder.name(map.get(NAME).get(0));
         chebiBuilder.inchiKey(

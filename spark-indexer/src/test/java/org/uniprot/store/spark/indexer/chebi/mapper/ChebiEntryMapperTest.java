@@ -41,6 +41,16 @@ class ChebiEntryMapperTest {
     }
 
     @Test
+    void testSubjectWithoutChebiPath() throws Exception {
+        Row row = mock(Row.class);
+        when(row.getAs("subject")).thenReturn("http://example.org/not-a-chebi-id");
+        when(row.getMap(1))
+                .thenReturn(JavaConverters.mapAsScalaMapConverter(new HashMap<>()).asScala());
+
+        assertNull(mapper.call(row));
+    }
+
+    @Test
     void testProperlyFormattedRow() throws Exception {
         String subject = "http://purl.obolibrary.org/obo/CHEBI_12345";
         java.util.Map<Object, Object> rawJavaMap = new HashMap<>();
