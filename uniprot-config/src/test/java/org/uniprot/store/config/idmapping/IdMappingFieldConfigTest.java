@@ -10,6 +10,7 @@ import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.uniprot.core.cv.xdb.UniProtDatabaseDetail;
+import org.uniprot.cv.xdb.UniProtDatabaseTypes;
 
 /**
  * Created 26/02/2021
@@ -72,8 +73,20 @@ class IdMappingFieldConfigTest {
     }
 
     @Test
+    void preservesDatabaseUriLinksWhenNormalizingIdMappingDetails() {
+        var configured = UniProtDatabaseTypes.INSTANCE.getDbTypeByName("OpenTargets");
+        var mapped =
+                IdMappingFieldConfig.getAllIdMappingTypes().stream()
+                        .filter(detail -> detail.getIdMappingName().equals("OPENTARGETS_ID"))
+                        .findFirst()
+                        .orElseThrow();
+        Assertions.assertEquals(configured.getUriLinks(), mapped.getUriLinks());
+    }
+
+    @Test
     void testNoDuplicateUniProtDatabaseDetail() {
-        List<UniProtDatabaseDetail> idMappingFields = IdMappingFieldConfig.getAllIdMappingTypes();
+        List<UniProtDatabaseDetail> idMappingFields =
+                new ArrayList<>(IdMappingFieldConfig.getAllIdMappingTypes());
         Assertions.assertEquals(96, idMappingFields.size());
         // add details again to have duplicate
         idMappingFields.addAll(IdMappingFieldConfig.createMissingIdMappingTypes());
@@ -85,7 +98,7 @@ class IdMappingFieldConfigTest {
                                                 convertDisplayNameToName(detail.getDisplayName()),
                                                 detail.getDisplayName(),
                                                 detail.getCategory(),
-                                                detail.getUriLink(),
+                                                detail.getUriLinks(),
                                                 detail.getAttributes(),
                                                 detail.isImplicit(),
                                                 detail.getLinkedReason(),
