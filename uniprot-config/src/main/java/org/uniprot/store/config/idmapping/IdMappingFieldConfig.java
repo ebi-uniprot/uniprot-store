@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 
 import org.uniprot.core.cv.xdb.UniProtDatabaseCategory;
 import org.uniprot.core.cv.xdb.UniProtDatabaseDetail;
+import org.uniprot.core.cv.xdb.UniProtDatabaseUriLinks;
 import org.uniprot.core.util.Utils;
 import org.uniprot.cv.xdb.UniProtDatabaseTypes;
 
@@ -81,7 +82,7 @@ public class IdMappingFieldConfig {
                                                             detail.getDisplayName()),
                                                     detail.getDisplayName(),
                                                     detail.getCategory(),
-                                                    detail.getUriLink(),
+                                                    detail.getUriLinks(),
                                                     detail.getAttributes(),
                                                     detail.isImplicit(),
                                                     detail.getLinkedReason(),
@@ -119,6 +120,10 @@ public class IdMappingFieldConfig {
         return value;
     }
 
+    private static UniProtDatabaseUriLinks sameUriLinks(String uriLink) {
+        return new UniProtDatabaseUriLinks(uriLink, uriLink);
+    }
+
     private static List<UniProtDatabaseDetail> createUniProtCategoryIdMappingTypes() {
         UniProtDatabaseCategory category = UniProtDatabaseCategory.UNKNOWN;
         UniProtDatabaseDetail uniProtKBAcc =
@@ -126,7 +131,7 @@ public class IdMappingFieldConfig {
                         UNIPROTKB_STR,
                         UNIPROTKB_STR,
                         category,
-                        "https://www.uniprot.org/uniprot/%id/entry",
+                        sameUriLinks("https://www.uniprot.org/uniprot/%id/entry"),
                         null,
                         false,
                         null,
@@ -136,7 +141,7 @@ public class IdMappingFieldConfig {
                         UNIPROTKB_AC_ID_STR,
                         UNIPROTKB_AC_ID_STR,
                         category,
-                        "https://www.uniprot.org/uniprot/%id/entry",
+                        sameUriLinks("https://www.uniprot.org/uniprot/%id/entry"),
                         null,
                         false,
                         null,
@@ -147,7 +152,7 @@ public class IdMappingFieldConfig {
                         UNIPROTKB_SWISS_STR,
                         UNIPROTKB_SWISS_STR,
                         category,
-                        "https://www.uniprot.org/uniprot/%id/entry",
+                        sameUriLinks("https://www.uniprot.org/uniprot/%id/entry"),
                         null,
                         false,
                         null,
@@ -158,7 +163,7 @@ public class IdMappingFieldConfig {
                         UNIPARC_STR,
                         UNIPARC_STR,
                         category,
-                        "https://www.uniprot.org/uniparc/%id/entry",
+                        sameUriLinks("https://www.uniprot.org/uniparc/%id/entry"),
                         null,
                         false,
                         null,
@@ -168,7 +173,7 @@ public class IdMappingFieldConfig {
                         UNIREF_50_STR,
                         UNIREF_50_STR,
                         category,
-                        "https://www.uniprot.org/uniref/%id",
+                        sameUriLinks("https://www.uniprot.org/uniref/%id"),
                         null,
                         false,
                         null,
@@ -178,7 +183,7 @@ public class IdMappingFieldConfig {
                         UNIREF_90_STR,
                         UNIREF_90_STR,
                         category,
-                        "https://www.uniprot.org/uniref/%id",
+                        sameUriLinks("https://www.uniprot.org/uniref/%id"),
                         null,
                         false,
                         null,
@@ -188,7 +193,7 @@ public class IdMappingFieldConfig {
                         UNIREF_100_STR,
                         UNIREF_100_STR,
                         category,
-                        "https://www.uniprot.org/uniref/%id",
+                        sameUriLinks("https://www.uniprot.org/uniref/%id"),
                         null,
                         false,
                         null,
@@ -229,7 +234,7 @@ public class IdMappingFieldConfig {
                         "EMBL/GenBank/DDBJ",
                         "EMBL/GenBank/DDBJ",
                         sequence,
-                        "https://www.ebi.ac.uk/ena/data/view/%id",
+                        sameUriLinks("https://www.ebi.ac.uk/ena/data/view/%id"),
                         null,
                         false,
                         null,
@@ -239,7 +244,7 @@ public class IdMappingFieldConfig {
                         "EMBL/GenBank/DDBJ CDS",
                         "EMBL/GenBank/DDBJ CDS",
                         sequence,
-                        "https://www.ebi.ac.uk/ena/data/view/%id",
+                        sameUriLinks("https://www.ebi.ac.uk/ena/data/view/%id"),
                         null,
                         false,
                         null,
@@ -252,7 +257,7 @@ public class IdMappingFieldConfig {
                         "RefSeq Nucleotide",
                         "RefSeq Nucleotide",
                         sequence,
-                        "https://www.ncbi.nlm.nih.gov/nuccore/%id",
+                        sameUriLinks("https://www.ncbi.nlm.nih.gov/nuccore/%id"),
                         null,
                         false,
                         null,
@@ -263,7 +268,7 @@ public class IdMappingFieldConfig {
                         "RefSeq Protein",
                         "RefSeq Protein",
                         sequence,
-                        "https://www.ncbi.nlm.nih.gov/protein/%id",
+                        sameUriLinks("https://www.ncbi.nlm.nih.gov/protein/%id"),
                         null,
                         false,
                         null,
@@ -276,7 +281,7 @@ public class IdMappingFieldConfig {
                         "Ensembl Protein",
                         "Ensembl Protein",
                         gma,
-                        "https://www.ensembl.org/id/%id",
+                        sameUriLinks("https://www.ensembl.org/id/%id"),
                         null,
                         false,
                         null,
@@ -286,7 +291,7 @@ public class IdMappingFieldConfig {
                         "Ensembl Transcript",
                         "Ensembl Transcript",
                         gma,
-                        "https://www.ensembl.org/id/%id",
+                        sameUriLinks("https://www.ensembl.org/id/%id"),
                         null,
                         false,
                         null,
@@ -296,7 +301,7 @@ public class IdMappingFieldConfig {
                         "Ensembl Genomes",
                         "Ensembl Genomes",
                         gma,
-                        "http://www.ensemblgenomes.org/id/%id",
+                        sameUriLinks("http://www.ensemblgenomes.org/id/%id"),
                         null,
                         false,
                         null,
@@ -306,7 +311,7 @@ public class IdMappingFieldConfig {
                         "Ensembl Genomes Protein",
                         "Ensembl Genomes Protein",
                         gma,
-                        "http://www.ensemblgenomes.org/id/%id",
+                        sameUriLinks("http://www.ensemblgenomes.org/id/%id"),
                         null,
                         false,
                         null,
@@ -316,7 +321,7 @@ public class IdMappingFieldConfig {
                         "Ensembl Genomes Transcript",
                         "Ensembl Genomes Transcript",
                         gma,
-                        "http://www.ensemblgenomes.org/id/%id",
+                        sameUriLinks("http://www.ensemblgenomes.org/id/%id"),
                         null,
                         false,
                         null,
@@ -327,7 +332,7 @@ public class IdMappingFieldConfig {
                         "WBParaSite Transcript/Protein",
                         "WBParaSite Transcript/Protein",
                         gma,
-                        "https://parasite.wormbase.org/id/%id",
+                        sameUriLinks("https://parasite.wormbase.org/id/%id"),
                         null,
                         false,
                         null,
@@ -339,7 +344,7 @@ public class IdMappingFieldConfig {
                         "WormBase Protein",
                         "WormBase Protein",
                         org,
-                        "https://parasite.wormbase.org/id/%id",
+                        sameUriLinks("https://parasite.wormbase.org/id/%id"),
                         null,
                         false,
                         null,
@@ -349,7 +354,7 @@ public class IdMappingFieldConfig {
                         "WormBase Transcript",
                         "WormBase Transcript",
                         org,
-                        "https://parasite.wormbase.org/id/%id",
+                        sameUriLinks("https://parasite.wormbase.org/id/%id"),
                         null,
                         false,
                         null,
